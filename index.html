@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KOC 月度数据汇总</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <div class="container">
+    <h1>KOC 月度数据汇总</h1>
+    <p class="intro">用 Google 账号登录后，填写下方信息并点击「运行」，即可从 Form 回复表抓取每人登记表数据并写入汇总表。</p>
+
+    <div class="card auth-card">
+      <label>Google Client ID（必填）</label>
+      <input type="text" id="clientId" placeholder="从 Google Cloud 控制台创建「网页应用」OAuth 客户端后，粘贴此处">
+      <p class="hint">在 <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Google Cloud 凭据</a> 中创建「OAuth 2.0 客户端 ID」→ 应用类型选「网页应用」→ 在「已授权的 JavaScript 来源」中添加本页面的网址（如 https://xxx.github.io/...）</p>
+      <div class="auth-row">
+        <button type="button" id="btnSignIn">用 Google 登录</button>
+        <span id="authStatus" class="auth-status">未登录</span>
+      </div>
+    </div>
+
+    <div class="card form-card">
+      <label>Form 回复表链接</label>
+      <input type="text" id="formUrl" placeholder="https://docs.google.com/spreadsheets/d/...">
+
+      <label>Form 表 sheet 名称</label>
+      <input type="text" id="formSheetName" value="Form_Responses1" placeholder="Form_Responses1">
+
+      <label>行范围</label>
+      <div class="row-range">
+        <input type="number" id="rowStart" value="2" min="2" placeholder="2">
+        <span>行 到第</span>
+        <input type="number" id="rowEnd" min="2" placeholder="不填则读到表尾">
+        <span>行</span>
+      </div>
+
+      <label>汇总表链接</label>
+      <input type="text" id="targetUrl" placeholder="https://docs.google.com/spreadsheets/d/...">
+
+      <label>汇总表 sheet 名称</label>
+      <input type="text" id="targetSheetName" value="汇总" placeholder="汇总 或 Feb 2026">
+
+      <label>每人表格月份（用于选 sheet）</label>
+      <input type="text" id="targetMonth" value="Feb 2026" placeholder="Feb 2026">
+
+      <button type="button" id="btnRun" disabled>运行</button>
+    </div>
+
+    <div class="card log-card">
+      <label>运行日志</label>
+      <pre id="log"></pre>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
